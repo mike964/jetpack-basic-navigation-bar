@@ -10,7 +10,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import com.example.basicnavigationexample.ui.theme.BasicNavigationExampleTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,14 +18,17 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             BasicNavigationExampleTheme {
-//                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
 //                    Greeting(
 //                        name = "Android",
 //                        modifier = Modifier.padding(innerPadding)
 //                    )
-//                }
 
-                NavGraph()
+                // # Example 1 - Basic navigation
+//                NavGraph()
+                // # Example 2 - Notes with viewmodel
+                NotesApp(   modifier = Modifier.padding(innerPadding))
+            }
             }
         }
     }
@@ -40,10 +42,10 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     )
 }
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    BasicNavigationExampleTheme {
-        Greeting("Android")
-    }
-}
+//@Preview(showBackground = true)
+//@Composable
+//fun GreetingPreview() {
+//    BasicNavigationExampleTheme {
+//        Greeting("Android")
+//    }
+//}
