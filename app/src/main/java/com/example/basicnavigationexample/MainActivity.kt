@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -12,7 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
 import com.example.basicnavigationexample.bottomNavigation.BottomNavigationBar
 //import com.example.basicnavigationexample.bottomNavigation.MainScreen
-import com.example.basicnavigationexample.bottomNavigation.NavigationGraph
+//import com.example.basicnavigationexample.bottomNavigation.NavigationGraph
+import com.example.basicnavigationexample.bottomNavigation.NavigationGraphVm
 import com.example.basicnavigationexample.ui.theme.BasicNavigationExampleTheme
 
 class MainActivity : ComponentActivity() {
@@ -35,9 +37,15 @@ class MainActivity : ComponentActivity() {
                     // # Example 2 - Notes with ViewModel & Navigation
 //                    NotesApp(modifier = Modifier.padding(innerPadding))
 
-                    // # Example 3 - Bottom navigation
+                    // # Example 3 - Bottom navigation bar - no viewmodel
                     // Pass the inner padding to the NavHost to ensure content is not obscured
-                    NavigationGraph(navController = navController, innerPadding = innerPadding)
+//                    NavigationGraph(navController = navController, innerPadding = innerPadding)
+
+                    // # Example 4 - Bottom navigation with Shared view model
+                    NavigationGraphVm(
+                        navController = navController,
+                        modifier = Modifier.padding(innerPadding)
+                    )
                 }
             }
         }

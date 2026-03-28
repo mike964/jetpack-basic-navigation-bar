@@ -1,0 +1,3 @@
+package com.example.basicnavigationexample.bottomNavigation
+
+annotation class HomeViewModel
