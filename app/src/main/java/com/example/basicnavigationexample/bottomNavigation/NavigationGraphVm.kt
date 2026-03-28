@@ -11,6 +11,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.example.basicnavigationexample.screens.HomeScreen2
+import com.example.basicnavigationexample.screens.ProfileScreen2
+import com.example.basicnavigationexample.screens.SearchScreen2
 
 // # This is example 4 - Bottom navigation with Shared view model
 
@@ -40,60 +43,3 @@ fun NavigationGraphVm(navController: NavHostController, modifier: Modifier = Mod
     }
 }
 
-@Composable
-fun HomeScreen2(navController: NavHostController, sharedViewModel: SharedViewModel) {
-    /* UI for Home */
-    Column(Modifier.padding(16.dp)) {
-        Text(text = "Home Screen")
-        Button(onClick = {
-            navController.navigate(BottomNavItem.Search.route)
-        }) {
-            Text(text = "Go to Search")
-        }
-    }
-}
-
-@Composable
-fun SearchScreen2(navController: NavHostController, sharedViewModel: SharedViewModel) {
-    /* UI for Search */
-    Column(Modifier.padding(16.dp)) {
-        Text(text = "Search Screen")
-        Button(onClick = {
-            navController.navigate(BottomNavItem.Profile.route)
-        }) {
-            Text(text = "Go to Profile")
-        }
-        Button(onClick = {
-            navController.navigate(BottomNavItem.Home.route)
-        }) {
-            Text(text = "Go to Home")
-        }
-        Text(
-            text = "Count: ${sharedViewModel.count}",
-            modifier = Modifier.padding(16.dp)
-        )
-        Button(onClick = { sharedViewModel.increment() }) {
-            Text(text = "Increment Count")
-        }
-    }
-}
-
-@Composable
-fun ProfileScreen2(navController: NavHostController, sharedViewModel: SharedViewModel) {
-    /* UI for Profile */
-    Column(Modifier.padding(16.dp)) {
-        Text(text = "Profile Screen")
-        Button(onClick = {
-            navController.navigate(BottomNavItem.Home.route)
-        }) {
-            Text(text = "Go to Home")
-        }
-        Text(
-            text = "Count: ${sharedViewModel.count}",
-            modifier = Modifier.padding(16.dp)
-        )
-        Button(onClick = { sharedViewModel.decrement() }) {
-            Text(text = "Increment Count")
-        }
-    }
-}
