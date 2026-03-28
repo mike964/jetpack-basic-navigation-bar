@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import com.example.basicnavigationexample.NoteDetail
 import com.example.basicnavigationexample.bottomNavigation.BottomNavItem
 import com.example.basicnavigationexample.bottomNavigation.SharedViewModel
 
@@ -31,7 +32,9 @@ fun HomeScreen2(navController: NavHostController, vm: SharedViewModel) {
         floatingActionButton = {
             FloatingActionButton(
 //                onClick = onAddNote
-                onClick = {}
+                onClick = {
+                    navController.navigate(NoteDetail())
+                }
             ) {
                 Icon(Icons.Default.Add, "Add") }
         }

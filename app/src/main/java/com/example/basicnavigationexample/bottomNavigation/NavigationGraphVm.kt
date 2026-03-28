@@ -1,17 +1,15 @@
 package com.example.basicnavigationexample.bottomNavigation
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.toRoute
+import com.example.basicnavigationexample.NoteDetail
 import com.example.basicnavigationexample.screens.HomeScreen2
+import com.example.basicnavigationexample.screens.NoteDetailScreen
 import com.example.basicnavigationexample.screens.ProfileScreen2
 import com.example.basicnavigationexample.screens.SearchScreen2
 
@@ -39,6 +37,14 @@ fun NavigationGraphVm(navController: NavHostController, modifier: Modifier = Mod
 //                val profileViewModel = viewModel<ProfileViewModel>()
 //                ProfileScreen(profileViewModel)
             ProfileScreen2(navController, sharedVm)
+        }
+        composable<NoteDetail> { backStackEntry ->
+            val args = backStackEntry.toRoute<NoteDetail>()
+            NoteDetailScreen(
+                noteId = args.noteId,
+                viewModel = sharedVm,
+                onBack = { navController.popBackStack() }
+            )
         }
     }
 }

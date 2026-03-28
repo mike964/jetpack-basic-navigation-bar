@@ -41,7 +41,7 @@ class MainActivity : ComponentActivity() {
                     // Pass the inner padding to the NavHost to ensure content is not obscured
 //                    NavigationGraph(navController = navController, innerPadding = innerPadding)
 
-                    // # Example 4 - Bottom navigation with Shared view model
+                    // # Example 4 - Notes app with Bottom navigation & Shared view model
                     NavigationGraphVm(
                         navController = navController,
                         modifier = Modifier.padding(innerPadding)

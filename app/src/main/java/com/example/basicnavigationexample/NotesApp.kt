@@ -24,13 +24,13 @@ fun NotesApp(modifier: Modifier = Modifier) {
                 onNoteClick = { id -> navController.navigate(NoteDetail(id)) }
             )
         }
-        composable<NoteDetail> { backStackEntry ->
-            val args = backStackEntry.toRoute<NoteDetail>()
-            NoteDetailScreen(
-                noteId = args.noteId,
-                viewModel = viewModel,
-                onBack = { navController.popBackStack() }
-            )
-        }
+//        composable<NoteDetail> { backStackEntry ->
+//            val args = backStackEntry.toRoute<NoteDetail>()
+//            NoteDetailScreen(
+//                noteId = args.noteId,
+//                viewModel = viewModel,
+//                onBack = { navController.popBackStack() }
+//            )
+//        }
     }
 }

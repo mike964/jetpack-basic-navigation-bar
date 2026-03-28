@@ -10,10 +10,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.basicnavigationexample.NotesViewModel
+import com.example.basicnavigationexample.bottomNavigation.Note
+import com.example.basicnavigationexample.bottomNavigation.SharedViewModel
 
 @Composable
-fun NoteDetailScreen(noteId: Int?, viewModel: NotesViewModel, onBack: () -> Unit) {
+fun NoteDetailScreen(
+    noteId: Int?,
+//                     viewModel: NotesViewModel  ,
+    viewModel: SharedViewModel,
+    onBack: () -> Unit
+) {
     val note = viewModel.getNoteById(noteId)
     var title by remember { mutableStateOf(note?.title ?: "") }
     var content by remember { mutableStateOf(note?.content ?: "") }
@@ -22,7 +28,12 @@ fun NoteDetailScreen(noteId: Int?, viewModel: NotesViewModel, onBack: () -> Unit
         TextField(value = title, onValueChange = { title = it }, label = { Text("Title") })
         TextField(value = content, onValueChange = { content = it }, label = { Text("Content") })
         Button(onClick = {
-            viewModel.addNote(title, content)
+//            viewModel.addNote(title, content)
+            viewModel.addNote(
+                Note(
+                    id = noteId, title, content, System.currentTimeMillis()
+                )
+            )
             onBack()
         }) { Text("Save Note") }
     }

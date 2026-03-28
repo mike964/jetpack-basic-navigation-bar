@@ -42,4 +42,4 @@ class SharedViewModel : ViewModel() {
     fun getNoteById(id: Int?) = _notes.value.find { it.id == id }
 }
 
-data class Note(val id: Int, val title: String, val content: String , val timestamp: Long)
+data class Note(val id: Int?, val title: String, val content: String , val timestamp: Long = System.currentTimeMillis())
